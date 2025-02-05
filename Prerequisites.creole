@@ -7,7 +7,7 @@ Before you can make available the external libraries that are required to run th
 make: *** No targets specified and no makefile found.  Stop.
 }}}
 
-then you can proceed to the next step. If the terminal tells you {{{command not found}}}, then you need to install Xcode. You can download it for free in the [[http://itunes.apple.com/us/app/xcode/id448457090?mt=12|Mac App Store]].
+then you can proceed to the next step. If the terminal tells you {{{command not found}}}, then you need to install Xcode through the App Store.
 
 **Compilers**
 
