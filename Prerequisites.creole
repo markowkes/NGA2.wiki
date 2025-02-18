@@ -104,7 +104,7 @@ cp liblapack.a /Users/<username>/opt/lapack
 
 ===FFTW
 
-Download the latest version of [[http://www.fftw.org/download.html|FFTW]]. Unpack it ({{{tar -xzvf fftw-XX.XX.XX.tar.gz}}}) and go in the new directory ({{{cd fftw-XX.XX.XX}}}), where you should see a configure file. Installing FFTW involves four steps:
+Download the latest version of [[FFTW|http://www.fftw.org/download.html]]. Unpack it ({{{tar -xzvf fftw-XX.XX.XX.tar.gz}}}) and go in the new directory ({{{cd fftw-XX.XX.XX}}}), where you should see a configure file. Installing FFTW involves four steps:
 
 * defining the compilers and the optimization flags (type directly into terminal)
 
@@ -139,7 +139,7 @@ To make sure the FFTW libraries are correctly installed, look for the two files 
 
 ===OPENMPI
 
-Download the latest version of [[http://www.open-mpi.org/software/|OpenMPI]], unpack it, and go into the new folder. Installing OPENMPI involves four steps just like FFTW:
+Download the latest version of [[OpenMPI|http://www.open-mpi.org/software/]], unpack it, and go into the new folder. Installing OPENMPI involves four steps just like FFTW:
 
 * defining the compilers and the optimization flags
 
@@ -181,7 +181,7 @@ If they are there then you are all set. If not, go back to the configure step an
 
 ===Hypre
 
-Download the latest version of [[https://github.com/hypre-space/hypre/releases/|Hypres]].  Unpack the file and go into the source directory (from the downloads directory, do {{{cd hypre-XX.XX.XX/src/}}}). This package needs access to the MPI compilers you just installed above. To give this access, type
+Download the latest version of [[Hypre|https://github.com/hypre-space/hypre/releases/]].  Unpack the file and go into the source directory (from the downloads directory, do {{{cd hypre-XX.XX.XX/src/}}}). This package needs access to the MPI compilers you just installed above. To give this access, type
 
 {{{
 export PATH=$PATH:/Users/<username>/opt/openmpi/bin
@@ -218,8 +218,9 @@ make install
 }}}
 
 ===IRL
-# Download the latest version of [[http://eigen.tuxfamily.org/index.php?title=Main_Page|Eigen]], unzip, and move into directory in your opt folder.  You do not need to compile!
-# Download the latest code from [[https://github.com/robert-chiodi/interface-reconstruction-library|IRL]].  Note that you can download a zip file or clone the git repository.
+# Download the latest version of [[Eigen|http://eigen.tuxfamily.org/index.php?title=Main_Page]], unzip, and move into directory in your opt folder.  You do not need to compile!
+# Download the latest code from [[IRL|https://github.com/robert-chiodi/interface-reconstruction-library]].  Note that you can download a zip file or clone the git repository.
+# Download the code from [[FindEigen3.cmake|FindEigen3.cmake]] and save it to the file {{{IRL/cmake/Modules/FindEigen3.cmake}}}
 # In IRL main directory run the following
 	*  {{{mkdir build}}}
 	* {{{cd build}}}
