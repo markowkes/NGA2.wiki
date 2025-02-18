@@ -223,7 +223,7 @@ make install
 # In IRL main directory run the following
 	*  {{{mkdir build}}}
 	* {{{cd build}}}
-	* {{{cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D BUILD_TESTING=ON -D CMAKE_CXX_COMPILER="gcc" CMAKE_Fortran_COMPILER="gfortran"  ..}}}
+	* {{{cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc" CMAKE_Fortran_COMPILER="gfortran" ..}}}
 	* {{{make install}}}
 
 That's it for all required compilers/libraries. You may now install the [[CFD Package|Installation of the CFD package]]
