@@ -16,7 +16,7 @@ Now that Xcode is working on your machine, you need to download and install the 
 brew install gcc
 }}}
 
-Now if you type {{{gfortran}}} you should see the 
+Now if you type {{{gfortran-14}}} you should see the 
 {{{
 gfortran: fatal error: no input files
 compilation terminated.
