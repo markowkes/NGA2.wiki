@@ -21,7 +21,13 @@ Now if you type {{{gfortran-14}}} you should see the
 gfortran: fatal error: no input files
 compilation terminated.
 }}}
-which means that gfortran was found and ran but you didn't give it an input file to compile.
+which means that gfortran was found and ran but you didn't give it an input file to compile.  Similarly {{gcc-14}} should produce
+{{{
+gcc-14: fatal error: no input files
+compilation terminated.
+}}}
+
+Note that you will likely have two versions of the compilers at this point.  If you type {{gcc}} the Apple clang compiler will be executed whereas if you type {gcc-14} the GNU compiler will be executed. **You will want to use the GNU compiler and not the clang compiler**
 
 == Ubuntu
 Install the GNU compilers by typing
@@ -68,16 +74,25 @@ Now move into the directory that has been created:
 cd lapack-XX.XX.XX/
 }}}
 
-In the directory, if there is no {{{make.inc}}} file, copy the {{{make.inc.example}}} file to {{{make.inc}}}:
+In the directory, copy the {{{make.inc.example}}} file to {{{make.inc}}}:
 
 {{{
 cp make.inc.example make.inc
 }}}
 
-Open the {{{make.inc}}} file using your favorite text editor (or learn VI!) and change the following line that sets the names of the blas libraries  (as of writing this you need to change {{{librefblas.a}}} to {{{libblas.a}}}).
+Open the {{{make.inc}}} file using your favorite text editor (vi or nano are popular options) and change the following line that sets the names of the blas libraries  (as of writing this you only need to change {{{librefblas.a}}} to {{{libblas.a}}}).
 
 {{{
 BLASLIB      = $(TOPSRCDIR)/libblas.a
+}}}
+
+Additionally, if you are on **Mac** you need to change the compilers to the GNU versions {gcc-14} and {gfortran-14} and by setting 
+{{{
+CC = gcc-14
+}}}
+and
+{{{
+FC = gfortran-14
 }}}
 
 Now, you are ready to compile. The compilation is done in two steps:
@@ -108,10 +123,21 @@ Download the latest version of [[FFTW|http://www.fftw.org/download.html]]. Unpac
 
 * defining the compilers and the optimization flags (type directly into terminal)
 
+**Ubuntu**
 {{{
 export CC=gcc
 export CXX=g++
 export F77=gfortran
+export CFLAGS="-O3 -ftree-vectorize"
+export CXXFLAGS="-O3 -ftree-vectorize"
+export FFLAGS="-O3 -ftree-vectorize"
+}}}
+
+**Mac**
+{{{
+export CC=gcc-14
+export CXX=g++-14
+export F77=gfortran-14
 export CFLAGS="-O3 -ftree-vectorize"
 export CXXFLAGS="-O3 -ftree-vectorize"
 export FFLAGS="-O3 -ftree-vectorize"
