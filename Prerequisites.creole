@@ -21,13 +21,13 @@ Now if you type {{{gfortran-14}}} you should see the
 gfortran: fatal error: no input files
 compilation terminated.
 }}}
-which means that gfortran was found and ran but you didn't give it an input file to compile.  Similarly {{gcc-14}} should produce
+which means that gfortran was found and ran but you didn't give it an input file to compile.  Similarly {{{gcc-14}}} should produce
 {{{
 gcc-14: fatal error: no input files
 compilation terminated.
 }}}
 
-Note that you will likely have two versions of the compilers at this point.  If you type {{gcc}} the Apple clang compiler will be executed whereas if you type {gcc-14} the GNU compiler will be executed. **You will want to use the GNU compiler and not the clang compiler**
+Note that you will likely have two versions of the compilers at this point.  If you type {{{gcc}}} the Apple clang compiler will be executed whereas if you type {{{gcc-14}}} the GNU compiler will be executed. **You will want to use the GNU compiler and not the clang compiler for all the commands below.**
 
 == Ubuntu
 Install the GNU compilers by typing
@@ -169,10 +169,21 @@ Download the latest version of [[OpenMPI|http://www.open-mpi.org/software/]], un
 
 * defining the compilers and the optimization flags
 
+**Ubuntu**
 {{{
 export CC=gcc
 export CXX=g++
 export F77=gfortran
+export CFLAGS="-O3 -ftree-vectorize"
+export CXXFLAGS="-O3 -ftree-vectorize"
+export FFLAGS="-O3 -ftree-vectorize"
+}}}
+
+**Mac**
+{{{
+export CC=gcc-14
+export CXX=g++-14
+export F77=gfortran-14
 export CFLAGS="-O3 -ftree-vectorize"
 export CXXFLAGS="-O3 -ftree-vectorize"
 export FFLAGS="-O3 -ftree-vectorize"
@@ -250,7 +261,14 @@ make install
 # In IRL main directory run the following
 	*  {{{mkdir build}}}
 	* {{{cd build}}}
-	* {{{cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc" -D CMAKE_Fortran_COMPILER="gfortran" -D IRL_BUILD_FORTRAN=ON ..}}}
+	* **Ubuntu**
+{{{
+cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc" -D CMAKE_Fortran_COMPILER="gfortran" -D IRL_BUILD_FORTRAN=ON ..
+}}}
+	* **Mac**
+{{{
+cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc-14" -D CMAKE_Fortran_COMPILER="gfortran-14" -D IRL_BUILD_FORTRAN=ON ..
+}}}
 	* {{{make install}}}
 
 That's it for all required compilers/libraries. You may now install the [[CFD Package|Installation of the CFD package]]
