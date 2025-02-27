@@ -33,8 +33,8 @@ Note that you will likely have two versions of the compilers at this point.  If 
 Install the GNU compilers by typing
 
 {{{
-sudo apt-get install build-essential
-sudo apt-get install gfortran
+sudo apt install build-essential
+sudo apt install gfortran
 }}}
 
 If you have issues with that command.  Make sure that your Ubuntu system can access the internet and that all the software repositories are enabled (System->Administration->Software Sources). Once this is configured properly, apt-get will download all the necessary packages automatically. Also, you may need to run a apt-get update. To do so type {{{sudo apt-get update}}}.
@@ -42,7 +42,7 @@ If you have issues with that command.  Make sure that your Ubuntu system can acc
 Install the zlib library by typing
 
 {{{
-sudo apt-get install zlib1g-dev
+sudo apt install zlib1g-dev
 }}}
 
 == External Libraries (Both Mac and Ubuntu Users)
