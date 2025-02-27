@@ -274,4 +274,4 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 }}}
 	* {{{make install}}}
 
-That's it for all required compilers/libraries. You may now install the [[CFD Package|Installation of the CFD package]]
+That's it for all required compilers/libraries. You may now learn about [[running NGA2|https://github.com/markowkes/NGA2/wiki/Running-Simulation]].
