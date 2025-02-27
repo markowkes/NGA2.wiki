@@ -107,16 +107,16 @@ make lapacklib
 Create the directory where you want to install the Lapack & Blas libraries:
 
 {{{
-mkdir /Users/<username>/opt/lapack
+mkdir /Users/<username>/opt/lapack/lib
 }}}
 
-If you do not have a directory "opt" you will need to make this before you make the above directory. To do so type {{{mkdir /Users/<username>/opt}}} then proceed with above.
+If you do not have a directory "opt" you will need to make this before you make the above directory. To do so type {{{mkdir /Users/<username>/opt}}} then proceed with the above.
 
 and copy the libraries to it
 
 {{{
-cp libblas.a /Users/<username>/opt/lapack
-cp liblapack.a /Users/<username>/opt/lapack
+cp libblas.a /Users/<username>/opt/lapack/lib/.
+cp liblapack.a /Users/<username>/opt/lapack/lib/.
 }}}
 
 ===FFTW
