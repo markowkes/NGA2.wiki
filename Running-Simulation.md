@@ -28,7 +28,7 @@ If everything works you should see `COMPILATION SUCCESSFUL` and if you list the 
 Compiling can fail for many reasons.  Below is a list of some of the more common ones. (if you encounter something else please let me know so I can add it to this list.)
 * `HYPRE_DIR not defined, but it is currently required by NGA2`.  To fix this error add a command to your `.bashrc` (Ubuntu) or `.zprofile` (Mac) file to specify the location of Hypre, e.g,., `export HYPRE_DIR=/Users/<username>/opt/hypre`
 You will need to do a similar thing for `IRL_DIR`, `LAPACK_DIR`, and `FFTW_DIR`.
-* `undefined reference to `std::cout'`  This error can be fixed by including the `-lstdc++` library by editing `NGA2/tools/GNUMake/comps/gnu.mak` and adding `-lstdc++` to the end of the line that defines `XTRALIBS`.
+* `undefined reference to 'std::cout'`  This error can be fixed by including the `-lstdc++` library by editing `NGA2/tools/GNUMake/comps/gnu.mak` and adding `-lstdc++` to the end of the line that defines `XTRALIBS`.
 * `cannot find -lquadmath: No such file or directory`.  This error can be fixed by removing `-lquadmath` from the line of code in `NGA2/tools/GNUMake/comps/gnu.mak` that defines the `XTRALIBS`.
 
 # Running an example
