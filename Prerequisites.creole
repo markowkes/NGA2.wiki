@@ -11,7 +11,13 @@ then you can proceed to the next step. If the terminal tells you {{{command not 
 
 **Compilers**
 
-Now that Xcode is working on your machine, you need to download and install the free, open source GNU compilers.  You can install these using Homebrew using 
+Now that Xcode is working on your machine, you need to download and install the free, open source GNU compilers.  You can install these using Homebrew by first installing Homebrew and then installing the gcc compilers 
+
+Install Homebrew
+{{{
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+}}}
+Install compilers using Homebrew
 {{{
 brew install gcc
 }}}
