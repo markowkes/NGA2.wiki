@@ -280,4 +280,13 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 }}}
 	* {{{make install}}}
 
+=== PATH to Libraries
+We need to tell the code where these libraries are.  The following commands are added to a file that is run every time you start a terminal.  The file depends on which shell you are running in your terminal.  On Mac, you are likely running zsh and need to add the following to the file {{{~/.zprofile}}} (where {{{~}}} is your home directory)
+{{{
+export HYPRE_DIR=/Users/<username>/Repos/opt/hypre
+export IRL_DIR=/Users/<username>/Repos/opt/IRL
+export LAPACK_DIR=/Users/<username>/Repos/opt/lapack
+export FFTW_DIR=/Users/<username>/Repos/opt/fftw
+}}}
+
 That's it for all required compilers/libraries. You may now learn about [[running NGA2|https://github.com/markowkes/NGA2/wiki/Running-Simulation]].
