@@ -20,3 +20,14 @@ Download and compile Hypre following the instructions on the [prerequisite](http
     * `cmake -D EIGEN_INCLUDE_DIR=/mnt/shared/moduleapps/eb/Eigen/3.4.0-GCCcore-13.3.0/share/eigen3/cmake -D CMAKE_INSTALL_PREFIX=/home/g22n244/opt/OpenMPI-5.0.3-GCC-13.3.0/IRL_debug -D CMAKE_CXX_COMPILER="gcc" -D CMAKE_Fortran_COMPILER="gfortran" -D IRL_BUILD_FORTRAN=ON ..`
    * `make -j 8`
    * `make install`
+
+## Add the paths to the libraries to your `~/.bash_profile` file.  It should look something like this:
+```
+# NGA2
+module load OpenMPI/5.0.3-GCC-13.3.0
+module load FFTW/3.3.10-GCC-13.3.0
+export FFTW_DIR=/mnt/shared/moduleapps/eb/FFTW/3.3.10-GCC-13.3.0
+export LAPACK_DIR=/home/<username>/opt/OpenMPI-5.0.3-GCC-13.3.0/lapack-3.12.1
+export HYPRE_DIR=/home/<username>/opt/OpenMPI-5.0.3-GCC-13.3.0/hypre-2.33.0
+export IRL_DIR=/home/<username>/opt/OpenMPI-5.0.3-GCC-13.3.0/IRL_debug
+```
