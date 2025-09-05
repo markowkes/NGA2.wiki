@@ -281,7 +281,7 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 	* {{{make install}}}
 
 === PATH to Libraries
-We need to tell the code where these libraries are.  The following commands are added to a file that is run every time you start a terminal.  The file depends on which shell you are running in your terminal.  On Mac, you are likely running zsh and need to add the following commands to {{{~/.zprofile}}} (where {{{~}}} is your home directory).  On Ubunty, you are likely running bash and need to add the following commands to {{{~/.bashrc}}}
+We need to tell the code where these libraries are.  The following commands are added to a file that is run every time you start a terminal.  The file depends on which shell you are running in your terminal.  On Mac, you are likely running zsh and need to add the following commands to {{{~/.zprofile}}} (where {{{~}}} is your home directory).  On Ubuntu, you are likely running bash and need to add the following commands to {{{~/.bashrc}}}
 {{{
 export HYPRE_DIR=/Users/<username>/Repos/opt/hypre
 export IRL_DIR=/Users/<username>/Repos/opt/IRL
