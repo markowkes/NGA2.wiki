@@ -17,7 +17,7 @@ Download and compile Hypre following the instructions on the [prerequisite](http
 2. Load Eigen using `module load Eigen/3.4.0-GCCcore-13.3.0`
 3. Download IRL from [GitHub](https://github.com/robert-chiodi/interface-reconstruction-library)
 4. Download the code from [FindEigen3.cmake](https://github.com/markowkes/NGA2/wiki/FindEigen3.cmake) and save it to the file IRL/cmake/Modules/FindEigen3.cmake
-5. Cd into the src directory, make a new directory call build, and compile IRL using
+5. In the IRL main directory, make a new directory called build, and compile IRL using
     * `cmake -D EIGEN_INCLUDE_DIR=/mnt/shared/moduleapps/eb/Eigen/3.4.0-GCCcore-13.3.0/share/eigen3/cmake -D CMAKE_INSTALL_PREFIX=/home/<netid>/opt/OpenMPI-5.0.3-GCC-13.3.0/IRL -D CMAKE_CXX_COMPILER="gcc" -D CMAKE_Fortran_COMPILER="gfortran" -D IRL_BUILD_FORTRAN=ON ..`
    * `make -j 8`
    * `make install`
