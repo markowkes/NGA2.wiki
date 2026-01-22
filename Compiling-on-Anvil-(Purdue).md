@@ -72,3 +72,11 @@ echo "Running NGA2"
 mpiexec -np 4 nga.dp.gnu.opt.mpi.exe -i input
 ```
 4. Submit a job using `sbatch run`
+
+# Visualize the results with Paraview
+1. Start an interactive job by going to [[text](https://ondemand.anvil.rcac.purdue.edu/)](https://ondemand.anvil.rcac.purdue.edu/)
+2. In the top menu, click on `Interactive Apps` => `Desktop`
+3. Fill in the parameters and click Launch
+4. Launch a terminal 
+5. Load the Paraview module with `module load paraview`
+6. Launch Paraview using `paraview`
