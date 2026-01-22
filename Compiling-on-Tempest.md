@@ -30,5 +30,5 @@ module load FFTW/3.3.10-GCC-13.3.0
 export FFTW_DIR=/mnt/shared/moduleapps/eb/FFTW/3.3.10-GCC-13.3.0
 export LAPACK_DIR=/home/<username>/opt/OpenMPI-5.0.3-GCC-13.3.0/lapack-3.12.1
 export HYPRE_DIR=/home/<username>/opt/OpenMPI-5.0.3-GCC-13.3.0/hypre-2.33.0
-export IRL_DIR=/home/<username>/opt/OpenMPI-5.0.3-GCC-13.3.0/IRL_debug
+export IRL_DIR=/home/<username>/opt/OpenMPI-5.0.3-GCC-13.3.0/IRL
 ```
