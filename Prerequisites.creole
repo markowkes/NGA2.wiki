@@ -22,18 +22,18 @@ Install compilers using Homebrew
 brew install gcc
 }}}
 
-Now if you type {{{gfortran-14}}} you should see the 
+Now if you type {{{gfortran-15}}} you should see the 
 {{{
 gfortran: fatal error: no input files
 compilation terminated.
 }}}
-which means that gfortran was found and ran but you didn't give it an input file to compile.  Similarly {{{gcc-14}}} should produce
+which means that gfortran was found and ran but you didn't give it an input file to compile.  Similarly {{{gcc-15}}} should produce
 {{{
-gcc-14: fatal error: no input files
+gcc-15: fatal error: no input files
 compilation terminated.
 }}}
 
-Note that you will likely have two versions of the compilers at this point.  If you type {{{gcc}}} the Apple clang compiler will be executed whereas if you type {{{gcc-14}}} the GNU compiler will be executed. **You will want to use the GNU compiler and not the clang compiler for all the commands below.**
+Note that you will likely have two versions of the compilers at this point.  If you type {{{gcc}}} the Apple clang compiler will be executed whereas if you type {{{gcc-15}}} the GNU compiler will be executed. **You will want to use the GNU compiler and not the clang compiler for all the commands below.**
 
 == Ubuntu
 Install the GNU compilers by typing
@@ -95,13 +95,13 @@ Open the {{{make.inc}}} file using your favorite text editor (vi or nano are pop
 BLASLIB      = $(TOPSRCDIR)/libblas.a
 }}}
 
-Additionally, if you are on **Mac** you need to change the compilers to the GNU versions {gcc-14} and {gfortran-14} and by setting 
+Additionally, if you are on **Mac** you need to change the compilers to the GNU versions {gcc-15} and {gfortran-15} and by setting 
 {{{
-CC = gcc-14
+CC = gcc-15
 }}}
 and
 {{{
-FC = gfortran-14
+FC = gfortran-15
 }}}
 
 Now, you are ready to compile. The compilation is done in two steps:
@@ -144,9 +144,9 @@ export FFLAGS="-O3 -ftree-vectorize"
 
 **Mac**
 {{{
-export CC=gcc-14
-export CXX=g++-14
-export F77=gfortran-14
+export CC=gcc-15
+export CXX=g++-15
+export F77=gfortran-15
 export CFLAGS="-O3 -ftree-vectorize"
 export CXXFLAGS="-O3 -ftree-vectorize"
 export FFLAGS="-O3 -ftree-vectorize"
@@ -190,9 +190,9 @@ export FFLAGS="-O3 -ftree-vectorize"
 
 **Mac**
 {{{
-export CC=gcc-14
-export CXX=g++-14
-export F77=gfortran-14
+export CC=gcc-15
+export CXX=g++-15
+export F77=gfortran-15
 export CFLAGS="-O3 -ftree-vectorize"
 export CXXFLAGS="-O3 -ftree-vectorize"
 export FFLAGS="-O3 -ftree-vectorize"
@@ -276,7 +276,7 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 }}}
 	* **Mac**
 {{{
-cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc-14" -D CMAKE_Fortran_COMPILER="gfortran-14" -D IRL_BUILD_FORTRAN=ON ..
+cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc-15" -D CMAKE_Fortran_COMPILER="gfortran-15" -D IRL_BUILD_FORTRAN=ON ..
 }}}
 	* {{{make install}}}
 
