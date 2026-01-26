@@ -107,9 +107,10 @@ FC = gfortran-15
 Now, you are ready to compile. The compilation is done in two steps:
 
 {{{
-make blaslib
-make lapacklib
+make -j 8 blaslib
+make -j 8 lapacklib
 }}}
+where `-j 8` specifies to compile using 8 processors (adjust for your computer). 
 
 Create the directory where you want to install the Lapack & Blas libraries:
 
@@ -161,7 +162,7 @@ export FFLAGS="-O3 -ftree-vectorize"
 * compiling the libraries
 
 {{{
-make
+make -j 8
 }}}
 
 * installing the libraries
@@ -207,7 +208,7 @@ export FFLAGS="-O3 -ftree-vectorize"
 * compiling the libraries
 
 {{{
-make
+make -j 8
 }}}
 
 
@@ -254,7 +255,7 @@ export FFLAGS="-O3 -ftree-vectorize"
 * compiling the libraries
 
 {{{
-make
+make -j 8
 }}}
 
 * installing the libraries
@@ -278,7 +279,7 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 {{{
 cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc-15" -D CMAKE_Fortran_COMPILER="gfortran-15" -D IRL_BUILD_FORTRAN=ON ..
 }}}
-	* {{{make install}}}
+	* {{{make -j 8 install}}}
 
 === PATH to Libraries
 We need to tell the code where these libraries are.  The following commands are added to a file that is run every time you start a terminal.  The file depends on which shell you are running in your terminal.  On Mac, you are likely running zsh and need to add the following commands to {{{~/.zprofile}}} (where {{{~}}} is your home directory).  On Ubuntu, you are likely running bash and need to add the following commands to {{{~/.bashrc}}}
