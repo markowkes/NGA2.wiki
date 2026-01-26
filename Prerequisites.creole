@@ -264,7 +264,7 @@ make install
 }}}
 
 ===IRL
-# Download the latest version of [[Eigen|http://eigen.tuxfamily.org/index.php?title=Main_Page]], unzip, and move into directory in your opt folder.  You do not need to compile!
+# Download the latest version of [[Eigen|https://libeigen.gitlab.io/]], unzip, and move into directory in your opt folder.  You do not need to compile!
 # Download the latest code from [[IRL|https://github.com/robert-chiodi/interface-reconstruction-library]].  Note that you can download a zip file or clone the git repository.
 # Download the code from [[FindEigen3.cmake|FindEigen3.cmake]] and save it to the file {{{IRL/cmake/Modules/FindEigen3.cmake}}}
 # In IRL main directory run the following
