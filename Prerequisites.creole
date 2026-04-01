@@ -20,6 +20,7 @@ Install Homebrew
 Install compilers using Homebrew
 {{{
 brew install gcc
+brew install cmake
 }}}
 
 Now if you type {{{gfortran-15}}} you should see the 
