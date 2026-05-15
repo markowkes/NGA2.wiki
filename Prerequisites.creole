@@ -293,6 +293,14 @@ cmake --build build -j
 cmake --install build
 }}}
 
+=== AMREX
+{{{
+./configure --prefix=/Users/mowkes/Repos/amrex \
+            --enable-hdf5=yes
+make -j 10
+make install
+}}}
+
 === PATH to Libraries
 We need to tell the code where these libraries are.  The following commands are added to a file that is run every time you start a terminal.  The file depends on which shell you are running in your terminal.  On Mac, you are likely running zsh and need to add the following commands to {{{~/.zprofile}}} (where {{{~}}} is your home directory).  On Ubuntu, you are likely running bash and need to add the following commands to {{{~/.bashrc}}}
 {{{
