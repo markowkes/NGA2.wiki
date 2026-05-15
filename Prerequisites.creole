@@ -282,6 +282,17 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 }}}
 	* {{{make -j 8 install}}}
 
+== NGA2 with AMREX (automatic mesh refinement) requires additional libraries.
+
+=== HDF5
+{{{
+cmake -S . -B build \
+      -DCMAKE_INSTALL_PREFIX=/Users/mowkes/Repos/opt/hdf5 \
+      -DHDF5_BUILD_FORTRAN=ON
+cmake --build build -j
+cmake --install build
+}}}
+
 === PATH to Libraries
 We need to tell the code where these libraries are.  The following commands are added to a file that is run every time you start a terminal.  The file depends on which shell you are running in your terminal.  On Mac, you are likely running zsh and need to add the following commands to {{{~/.zprofile}}} (where {{{~}}} is your home directory).  On Ubuntu, you are likely running bash and need to add the following commands to {{{~/.bashrc}}}
 {{{
