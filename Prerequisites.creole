@@ -296,8 +296,10 @@ cmake --install build
 
 === AMREX
 {{{
-./configure --prefix=/Users/mowkes/Repos/amrex \
-            --enable-hdf5=yes
+./configure --prefix=/Users/mowkes/Repos/opt/amrex \
+            --with-fortran=yes \
+            --enable-fortran-api=yes \
+            --with-mpi=yes
 make -j 10
 make install
 }}}
