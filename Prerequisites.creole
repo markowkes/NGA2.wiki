@@ -282,7 +282,8 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 }}}
 	* {{{make -j 8 install}}}
 
-== NGA2 with AMREX (automatic mesh refinement) requires additional libraries.
+== NGA2 with AMREX 
+AMREX is a library that handles automatic mesh refinement and requires additional libraries.
 
 === HDF5
 {{{
