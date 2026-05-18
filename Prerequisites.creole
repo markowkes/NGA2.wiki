@@ -72,6 +72,18 @@ The compilation of several of these libraries may not be intuitive. This page is
 
 ===Lapack & Blas
 
+**Mac**
+{{{
+brew install lapack
+}}}
+
+**Ubuntu**
+{{{
+apt-get install liblapack-dev
+}}}
+
+**Other**
+
 Download and unpack the latest version of Lapack from [[http://www.netlib.org/lapack/|http://www.netlib.org/lapack/]]. Unpack the library by moving to the ~~/Downloads directory (or wherever your browser is set to download things to) and typing
 
 {{{
@@ -130,6 +142,18 @@ cp liblapack.a /Users/<username>/opt/lapack/lib/.
 
 ===FFTW
 
+**Mac**
+{{{
+brew install fftw
+}}}
+
+**Ubuntu**
+{{{
+apt-get install fftw3-dev
+}}}
+
+**Other**
+
 Download the latest version of [[FFTW|http://www.fftw.org/download.html]]. Unpack it ({{{tar -xzvf fftw-XX.XX.XX.tar.gz}}}) and go in the new directory ({{{cd fftw-XX.XX.XX}}}), where you should see a configure file. Installing FFTW involves four steps:
 
 * defining the compilers and the optimization flags (type directly into terminal)
@@ -175,6 +199,18 @@ make install
 To make sure the FFTW libraries are correctly installed, look for the two files {{{fftw3.h}}} and {{{fftw3.f}}} in the include directory where you installed FFTW.
 
 ===OPENMPI
+
+**Mac**
+{{{
+brew install open-mpi
+}}}
+
+**Ubuntu**
+{{{
+apt-get install libopenmpi-dev
+}}}
+
+**Other**
 
 Download the latest version of [[OpenMPI|http://www.open-mpi.org/software/]], unpack it, and go into the new folder. Installing OPENMPI involves four steps just like FFTW:
 
@@ -229,10 +265,9 @@ If they are there then you are all set. If not, go back to the configure step an
 
 ===Hypre
 
-Download the latest version of [[Hypre|https://github.com/hypre-space/hypre/releases/]].  Unpack the file and go into the source directory (from the downloads directory, do {{{cd hypre-XX.XX.XX/src/}}}). This package needs access to the MPI compilers you just installed above. To give this access, type
-
+Download the latest version of Hypre using 
 {{{
-export PATH=$PATH:/Users/<username>/opt/openmpi/bin
+git clone https://github.com/hypre-space/hypre.git
 }}}
 
 Installing Hypre involves four steps:
@@ -243,9 +278,9 @@ Installing Hypre involves four steps:
 export CC=mpicc
 export CXX=mpicxx
 export F77=mpif90
-export CFLAGS="-O3 -ftree-vectorize"
-export CXXFLAGS="-O3 -ftree-vectorize"
-export FFLAGS="-O3 -ftree-vectorize"
+export CFLAGS="-O3"
+export CXXFLAGS="-O3"
+export FCFLAGS="-O3"
 }}}
 
 * testing and configuring the system
@@ -278,7 +313,7 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 }}}
 	* **Mac**
 {{{
-cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<username>/opt/IRL -D CMAKE_CXX_COMPILER="gcc-15" -D CMAKE_Fortran_COMPILER="gfortran-15" -D IRL_BUILD_FORTRAN=ON ..
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/Users/mowkes/Repos/Builds/irl/ -DCMAKE_CXX_COMPILER=g++ -DCMAKE_Fortran_COMPILER=gfortran -D IRL_BUILD_FORTRAN=ON -DCMAKE_SYSTEM_PROCESSOR=arm64  -DCMAKE_OSX_ARCHITECTURES=arm64  -DABSL_PROPAGATE_CXX_STD=ON
 }}}
 	* {{{make -j 8 install}}}
 
@@ -286,14 +321,16 @@ cmake -D EIGEN_DIR=/Users/<username>/opt/eigen -D CMAKE_INSTALL_PREFIX=/Users/<u
 AMREX is a library that handles automatic mesh refinement and requires additional libraries.
 
 === HDF5
+**Mac**
 {{{
-cmake .. -DCMAKE_INSTALL_PREFIX=/Users/mowkes/Repos/opt/hdf5 -DHDF5_BUILD_FORTRAN=ON -DBUILD_SHARED_LIBS=ON -DHDF5_ENABLE_PARALLEL=ON -DHDF5_BUILD_CPP_LIB=ON -DCMAKE_C_COMPILER=$(which mpicc) -DCMAKE_CXX_COMPILER=$(which mpicxx) -DCMAKE_Fortran_COMPILER=$(which mpifort)
-
-cmake --build build -j
-cmake --install build
+brew install hdf5-mpi
 }}}
 
 === AMREX
+{{{
+git clone https://github.com/AMReX-Codes/amrex.git
+cd amrex
+}}}
 {{{
 ./configure --prefix=/Users/mowkes/Repos/opt/amrex --with-fortran=yes --enable-fortran-api=yes --enable-hdf5=yes --comp=gnu
 make -j 10
