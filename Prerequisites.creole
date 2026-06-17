@@ -325,6 +325,15 @@ AMREX is a library that handles automatic mesh refinement and requires additiona
 {{{
 brew install hdf5-mpi
 }}}
+**Ubuntu**
+{{{
+cmake -DCMAKE_INSTALL_PREFIX=/home/<username>/opt/hdf5-mpi \
+      -DHDF5_ENABLE_PARALLEL=ON \
+      -DHDF5_BUILD_FORTRAN=ON \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DBUILD_SHARED_LIBS=ON \
+      ..
+}}}
 
 === AMREX
 {{{
@@ -332,7 +341,7 @@ git clone https://github.com/AMReX-Codes/amrex.git
 cd amrex
 }}}
 {{{
-./configure --prefix=/Users/mowkes/Repos/opt/amrex --with-fortran=yes --enable-fortran-api=yes --enable-hdf5=yes --comp=gnu
+./configure --prefix=/Users/mowkes/Repos/Builds/amrex --with-fortran=yes --enable-fortran-api=yes --enable-hdf5=yes --comp=gnu
 make -j 10
 make install
 }}}
@@ -344,6 +353,12 @@ export HYPRE_DIR=/Users/<username>/Repos/opt/hypre
 export IRL_DIR=/Users/<username>/Repos/opt/IRL
 export LAPACK_DIR=/Users/<username>/Repos/opt/lapack
 export FFTW_DIR=/Users/<username>/Repos/opt/fftw
+}}}
+
+If using AMREX also add
+{{{
+export HDF5_DIR=$(brew --prefix hdf5-mpi)
+export AMREX_DIR=/Users/mowkes/Repos/Builds/amrex
 }}}
 
 That's it for all required compilers/libraries. You may now learn about [[running NGA2|https://github.com/markowkes/NGA2/wiki/Running-Simulation]].
