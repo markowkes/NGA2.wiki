@@ -102,7 +102,7 @@ cmake --build . --parallel
 cmake --install .
 ```
 
-## Old make version for reference if needed. 
+### Old make version for reference if needed. 
 Download [silo-4.9.1.tar.gz](https://wci.llnl.gov/simulation/computer-codes/silo/downloads), or something similar. Unpack it and go in the new directory, where you should see a configure file. Installing SILO involves three steps:
 
 - defining the compilers and the optimization flags (type directly into terminal)
